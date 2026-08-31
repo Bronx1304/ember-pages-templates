@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ember Pages — Premium Landing Page Templates</title>
+<meta name="description" content="Premium single-file landing page templates with WebGL backgrounds, email capture, and zero dependencies. Built for creators.">
+<meta property="og:title" content="Ember Pages — Premium Landing Page Templates">
+<meta property="og:description" content="Premium single-file landing page templates with WebGL backgrounds and built-in email capture.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bronx1304.github.io/ember-pages-templates/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: #0a0a0f;
+    color: #e0e0e8;
+    min-height: 100vh;
+  }
+  .hero {
+    text-align: center;
+    padding: 4rem 1.5rem 3rem;
+    background: linear-gradient(180deg, #14141f 0%, #0a0a0f 100%);
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c, #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+    color: #9090a0;
+    max-width: 600px;
+    margin: 0 auto 2rem;
+    line-height: 1.6;
+  }
+  .badge {
+    display: inline-block;
+    padding: 0.4rem 1rem;
+    background: rgba(255,107,53,0.12);
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 100px;
+    font-size: 0.85rem;
+    color: #ff9f1c;
+    font-weight: 500;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem 4rem;
+  }
+  .card {
+    background: #12121c;
+    border: 1px solid #1e1e2e;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s ease, border-color 0.25s ease;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    border-color: #ff6b3540;
+  }
+  .card-preview {
+    height: 200px;
+    position: relative;
+    overflow: hidden;
+  }
+  .card-preview iframe {
+    width: 200%;
+    height: 200%;
+    border: none;
+    transform: scale(0.5);
+    transform-origin: top left;
+    pointer-events: none;
+  }
+  .card-body {
+    padding: 1.5rem;
+  }
+  .card-body h2 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: #f0f0f8;
+  }
+  .card-body p {
+    font-size: 0.9rem;
+    color: #8080a0;
+    line-height: 1.5;
+    margin-bottom: 1rem;
+  }
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.25rem;
+  }
+  .tag {
+    padding: 0.2rem 0.6rem;
+    background: #1a1a2e;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    color: #7070a0;
+  }
+  .card-actions {
+    display: flex;
+    gap: 0.75rem;
+  }
+  .btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.65rem 1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, #ff6b35, #ff9f1c);
+    color: #0a0a0f;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-secondary {
+    background: #1e1e2e;
+    color: #c0c0d0;
+    border: 1px solid #2a2a3a;
+  }
+  .btn-secondary:hover { background: #252535; }
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem;
+    border-top: 1px solid #1a1a2a;
+    color: #505070;
+    font-size: 0.85rem;
+  }
+  footer a { color: #ff9f1c; text-decoration: none; }
+  @media (max-width: 400px) {
+    .grid { grid-template-columns: 1fr; }
+    .card-actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+  <section class="hero">
+    <span class="badge">5 Premium Templates</span>
+    <h1>Ember Pages</h1>
+    <p>Single-file landing page templates with WebGL shader backgrounds, built-in email capture, and zero dependencies. Drop one HTML file, you're live.</p>
+  </section>
+
+  <section class="grid">
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="aurora-template.html" loading="lazy" title="Aurora preview"></iframe>
+      </div>
+      <div class="card-body">
+        <h2>Aurora</h2>
+        <p>Ethereal northern-lights shader with floating crystal particles. Perfect for creative portfolios and artistic brands.</p>
+        <div class="tags">
+          <span class="tag">WebGL</span>
+          <span class="tag">Crystals</span>
+          <span class="tag">Creative</span>
+        </div>
+        <div class="card-actions">
+          <a href="aurora-template.html" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/Bronx1304/ember-pages-templates/blob/gh-pages/aurora-template.html" class="btn btn-secondary">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="neon-cyber-template.html" loading="lazy" title="Neon Cyber preview"></iframe>
+      </div>
+      <div class="card-body">
+        <h2>Neon Cyber</h2>
+        <p>Perspective grid shader with glitch text effects and neon glow. Built for gamers, streamers, and tech brands.</p>
+        <div class="tags">
+          <span class="tag">WebGL</span>
+          <span class="tag">Glitch</span>
+          <span class="tag">Gaming</span>
+        </div>
+        <div class="card-actions">
+          <a href="neon-cyber-template.html" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/Bronx1304/ember-pages-templates/blob/gh-pages/neon-cyber-template.html" class="btn btn-secondary">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="velvet-rose-template.html" loading="lazy" title="Velvet Rose preview"></iframe>
+      </div>
+      <div class="card-body">
+        <h2>Velvet Rose</h2>
+        <p>Silk shader with gold dust particles and elegant typography. Designed for beauty, fashion, and luxury brands.</p>
+        <div class="tags">
+          <span class="tag">WebGL</span>
+          <span class="tag">Gold Dust</span>
+          <span class="tag">Luxury</span>
+        </div>
+        <div class="card-actions">
+          <a href="velvet-rose-template.html" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/Bronx1304/ember-pages-templates/blob/gh-pages/velvet-rose-template.html" class="btn btn-secondary">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="frost-glass-template.html" loading="lazy" title="Frost Glass preview"></iframe>
+      </div>
+      <div class="card-body">
+        <h2>Frost Glass</h2>
+        <p>Northern lights shader with snowfall particles and frosted glass panels. Clean, modern, tech-forward.</p>
+        <div class="tags">
+          <span class="tag">WebGL</span>
+          <span class="tag">Snowfall</span>
+          <span class="tag">Tech</span>
+        </div>
+        <div class="card-actions">
+          <a href="frost-glass-template.html" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/Bronx1304/ember-pages-templates/blob/gh-pages/frost-glass-template.html" class="btn btn-secondary">Source</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-preview">
+        <iframe src="solar-flare-template.html" loading="lazy" title="Solar Flare preview"></iframe>
+      </div>
+      <div class="card-body">
+        <h2>Solar Flare</h2>
+        <p>Solar corona shader with ember particles and high-energy typography. Made for fitness, motivation, and bold brands.</p>
+        <div class="tags">
+          <span class="tag">WebGL</span>
+          <span class="tag">Embers</span>
+          <span class="tag">Fitness</span>
+        </div>
+        <div class="card-actions">
+          <a href="solar-flare-template.html" class="btn btn-primary">Live Demo</a>
+          <a href="https://github.com/Bronx1304/ember-pages-templates/blob/gh-pages/solar-flare-template.html" class="btn btn-secondary">Source</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Ember Pages &mdash; by <a href="https://www.tiktok.com/@getemberpages" target="_blank">@getemberpages</a></p>
+  </footer>
+</body>
+</html>
