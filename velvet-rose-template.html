@@ -1,0 +1,784 @@
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║  EMBER PAGES — VELVET ROSE TEMPLATE                          ║
+  ║  Edit the CONFIG section below to make it yours.             ║
+  ║  No coding knowledge needed — just change the text values.   ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+<script>
+// ═══════════════════════════════════════════════════════
+// CONFIG — Edit these values to customize your page
+// ═══════════════════════════════════════════════════════
+const CONFIG = {
+  name: "Aria Belle",
+  tagline: "beauty • fashion • lifestyle",
+  subtitle: "elevate your aesthetic.",
+  profileImage: "",
+  links: [
+    { label: "Shop My Looks", url: "#", icon: "👗" },
+    { label: "Beauty Tutorials", url: "#", icon: "💄" },
+    { label: "Brand Collabs", url: "#", icon: "✨" },
+    { label: "My Podcast", url: "#", icon: "🎙" },
+    { label: "Book Me", url: "#", icon: "📅" },
+  ],
+  socials: {
+    tiktok: "https://tiktok.com/@yourhandle",
+    instagram: "https://instagram.com/@yourhandle",
+    youtube: "",
+    twitter: "",
+    pinterest: "https://pinterest.com/yourhandle",
+    email: "you@example.com",
+  },
+  accentPrimary: "#D4A574",
+  accentSecondary: "#FF6B9D",
+  accentGold: "#E8C97A",
+  bgDark: "#2D0A1F",
+  bgCard: "rgba(45, 10, 31, 0.7)",
+  textLight: "#F5E6D3",
+  textMuted: "#B89A8A",
+  glowIntensity: 0.8,
+  formAction: "https://formspree.io/f/xyeykwgl",
+  showEmailCapture: true,
+  emailCTA: "Join my inner circle",
+  emailPlaceholder: "your@email.com",
+  footerText: "Built with Ember Pages",
+};
+</script>
+
+<title>Velvet Rose — Ember Pages</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --accent-1: #D4A574;
+    --accent-2: #FF6B9D;
+    --accent-gold: #E8C97A;
+    --bg-dark: #2D0A1F;
+    --bg-card: rgba(45, 10, 31, 0.7);
+    --text-light: #F5E6D3;
+    --text-muted: #B89A8A;
+    --font-display: 'Cormorant Garamond', Georgia, serif;
+    --font-body: 'Outfit', -apple-system, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg-dark);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-display: swap;
+    min-height: 100vh;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  canvas#bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    display: block;
+  }
+
+  .container {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    padding: clamp(2.5rem, 8vw, 4rem) 1.5rem 3rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* ── Profile Ring ── */
+  .profile-wrap {
+    position: relative;
+    width: clamp(110px, 28vw, 150px);
+    height: clamp(110px, 28vw, 150px);
+    margin-bottom: 1.75rem;
+  }
+
+  .profile-ring {
+    position: absolute;
+    inset: -6px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent-1), var(--accent-gold), var(--accent-2), var(--accent-1));
+    animation: spin-ring 6s linear infinite;
+    filter: drop-shadow(0 0 18px rgba(212, 165, 116, 0.55));
+  }
+
+  .profile-ring::after {
+    content: '';
+    position: absolute;
+    inset: 6px;
+    border-radius: 50%;
+    background: var(--bg-dark);
+  }
+
+  @keyframes spin-ring {
+    to { transform: rotate(360deg); }
+  }
+
+  .profile-glow {
+    position: absolute;
+    inset: -18px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(212, 165, 116, 0.45) 0%, transparent 70%);
+    animation: pulse-glow 3.2s ease-in-out infinite;
+    z-index: -1;
+  }
+
+  @keyframes pulse-glow {
+    0%, 100% { opacity: 0.5; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1.08); }
+  }
+
+  .profile-img {
+    position: absolute;
+    inset: 8px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: linear-gradient(135deg, var(--accent-1), var(--accent-2) 60%, var(--accent-gold));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-display);
+    font-size: clamp(2.2rem, 6vw, 3rem);
+    color: var(--bg-dark);
+    font-weight: 600;
+  }
+
+  .profile-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  /* ── Name / Tagline ── */
+  .name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: clamp(2.2rem, 7vw, 3.2rem);
+    letter-spacing: 0.4em;
+    text-align: center;
+    background: linear-gradient(120deg, var(--text-light), var(--accent-gold) 45%, var(--accent-1));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0;
+    animation: name-reveal 1.6s cubic-bezier(0.16, 1, 0.3, 1) forwards 0.2s;
+  }
+
+  @keyframes name-reveal {
+    0% { opacity: 0; letter-spacing: 0.02em; filter: blur(6px); }
+    100% { opacity: 1; letter-spacing: 0.06em; filter: blur(0); }
+  }
+
+  .tagline {
+    margin-top: 0.85rem;
+    font-size: clamp(0.85rem, 2.6vw, 1rem);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent-1);
+    font-weight: 400;
+    white-space: nowrap;
+    overflow: hidden;
+    border-right: 2px solid var(--accent-gold);
+    width: 0;
+    animation: typewriter 2.2s steps(30, end) forwards 1.4s,
+               blink-caret 0.8s step-end infinite 1.4s;
+  }
+
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  @keyframes blink-caret {
+    0%, 100% { border-color: var(--accent-gold); }
+    50% { border-color: transparent; }
+  }
+
+  .subtitle {
+    margin-top: 0.9rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: clamp(1rem, 3vw, 1.15rem);
+    color: var(--text-muted);
+    text-align: center;
+    opacity: 0;
+    animation: fade-up 1s ease forwards 3.6s;
+  }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── Links ── */
+  .links {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    margin-top: 2.5rem;
+  }
+
+  .link-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    width: 100%;
+    padding: 1rem 1.4rem;
+    border-radius: 14px;
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 165, 116, 0.35);
+    backdrop-filter: blur(10px);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateY(24px);
+    animation: link-in 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    transition: border-color 0.35s ease, transform 0.25s ease, box-shadow 0.35s ease;
+  }
+
+  .link-btn:nth-child(1) { animation-delay: 4.0s; }
+  .link-btn:nth-child(2) { animation-delay: 4.15s; }
+  .link-btn:nth-child(3) { animation-delay: 4.3s; }
+  .link-btn:nth-child(4) { animation-delay: 4.45s; }
+  .link-btn:nth-child(5) { animation-delay: 4.6s; }
+  .link-btn:nth-child(6) { animation-delay: 4.75s; }
+
+  @keyframes link-in {
+    0% { opacity: 0; transform: translateY(24px); }
+    60% { opacity: 1; transform: translateY(-4px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+
+  .link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(232, 201, 122, 0.55), rgba(255, 255, 255, 0.25), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.65s ease;
+  }
+
+  .link-btn:hover {
+    border-color: var(--accent-gold);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 28px rgba(212, 165, 116, 0.28);
+  }
+
+  .link-btn:hover::before {
+    left: 130%;
+  }
+
+  .link-icon {
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .link-label {
+    flex: 1;
+    text-align: center;
+    margin-right: 1.2rem;
+  }
+
+  /* ── Email Capture ── */
+  .email-section {
+    width: 100%;
+    margin-top: 2.5rem;
+    padding: 1.5rem;
+    border-radius: 16px;
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 165, 116, 0.4);
+    text-align: center;
+    animation: breathe-glow 3.6s ease-in-out infinite;
+    opacity: 0;
+    animation: fade-up 1s ease forwards 4.9s, breathe-glow 3.6s ease-in-out infinite 5.9s;
+  }
+
+  @keyframes breathe-glow {
+    0%, 100% { box-shadow: 0 0 0 rgba(212, 165, 116, 0); border-color: rgba(212, 165, 116, 0.35); }
+    50% { box-shadow: 0 0 24px rgba(212, 165, 116, 0.35); border-color: rgba(232, 201, 122, 0.7); }
+  }
+
+  .email-cta {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 1rem;
+  }
+
+  .email-form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .email-form input[type="email"] {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: 1px solid rgba(212, 165, 116, 0.4);
+    background: rgba(0, 0, 0, 0.25);
+    color: var(--text-light);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.25s ease;
+  }
+
+  .email-form input[type="email"]::placeholder { color: var(--text-muted); }
+  .email-form input[type="email"]:focus { border-color: var(--accent-gold); }
+
+  .email-form button {
+    padding: 0.85rem 1rem;
+    border-radius: 10px;
+    border: none;
+    background: linear-gradient(120deg, var(--accent-1), var(--accent-gold));
+    color: var(--bg-dark);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .email-form button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(232, 201, 122, 0.4);
+  }
+
+  /* ── Socials ── */
+  .socials {
+    display: flex;
+    gap: 1.1rem;
+    margin-top: 2.25rem;
+    opacity: 0;
+    animation: fade-up 1s ease forwards 5.3s;
+  }
+
+  .social-icon {
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-card);
+    border: 1px solid rgba(212, 165, 116, 0.35);
+    color: var(--text-light);
+    font-size: 1.15rem;
+    text-decoration: none;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.3s ease, color 0.3s ease;
+  }
+
+  .social-icon:hover {
+    transform: scale(1.18) rotate(12deg);
+    border-color: var(--accent-gold);
+    color: var(--accent-gold);
+  }
+
+  /* ── Footer ── */
+  footer {
+    margin-top: 2.75rem;
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+    opacity: 0;
+    animation: fade-up 1s ease forwards 5.6s;
+  }
+
+  footer a {
+    color: var(--accent-1);
+    text-decoration: none;
+  }
+
+  @media (max-width: 380px) {
+    .name { letter-spacing: 0.2em; }
+  }
+</style>
+
+<canvas id="bg"></canvas>
+
+<div class="container">
+  <div class="profile-wrap">
+    <div class="profile-glow"></div>
+    <div class="profile-ring"></div>
+    <div class="profile-img" id="profileImg"></div>
+  </div>
+
+  <h1 class="name" id="nameText"></h1>
+  <p class="tagline" id="taglineText"></p>
+  <p class="subtitle" id="subtitleText"></p>
+
+  <div class="links" id="linksList"></div>
+
+  <div class="email-section" id="emailSection">
+    <div class="email-cta" id="emailCta"></div>
+    <form class="email-form" id="emailForm">
+      <input type="email" id="emailInput" required>
+      <button type="submit">Join</button>
+    </form>
+  </div>
+
+  <div class="socials" id="socialsList"></div>
+
+  <footer id="footerText"></footer>
+</div>
+
+<script>
+  // ═══════════════════════════════════════════════════════
+  // DOM RENDER FROM CONFIG
+  // ═══════════════════════════════════════════════════════
+  document.title = CONFIG.name + " — Ember Pages";
+
+  document.documentElement.style.setProperty('--accent-1', CONFIG.accentPrimary);
+  document.documentElement.style.setProperty('--accent-2', CONFIG.accentSecondary);
+  document.documentElement.style.setProperty('--accent-gold', CONFIG.accentGold);
+  document.documentElement.style.setProperty('--bg-dark', CONFIG.bgDark);
+  document.documentElement.style.setProperty('--bg-card', CONFIG.bgCard);
+  document.documentElement.style.setProperty('--text-light', CONFIG.textLight);
+  document.documentElement.style.setProperty('--text-muted', CONFIG.textMuted);
+
+  // Profile image
+  const profileImg = document.getElementById('profileImg');
+  if (CONFIG.profileImage) {
+    const img = document.createElement('img');
+    img.src = CONFIG.profileImage;
+    img.alt = CONFIG.name;
+    profileImg.appendChild(img);
+  } else {
+    profileImg.textContent = CONFIG.name.charAt(0).toUpperCase();
+  }
+
+  document.getElementById('nameText').textContent = CONFIG.name;
+  document.getElementById('taglineText').textContent = CONFIG.tagline;
+  document.getElementById('subtitleText').textContent = CONFIG.subtitle;
+
+  // Links
+  const linksList = document.getElementById('linksList');
+  CONFIG.links.forEach(link => {
+    const a = document.createElement('a');
+    a.className = 'link-btn';
+    a.href = link.url;
+    a.target = link.url.startsWith('#') ? '_self' : '_blank';
+    a.rel = 'noopener noreferrer';
+    a.innerHTML = `<span class="link-icon">${link.icon || ''}</span><span class="link-label">${link.label}</span>`;
+    linksList.appendChild(a);
+  });
+
+  // Email capture
+  const emailSection = document.getElementById('emailSection');
+  if (CONFIG.showEmailCapture) {
+    document.getElementById('emailCta').textContent = CONFIG.emailCTA;
+    document.getElementById('emailInput').placeholder = CONFIG.emailPlaceholder;
+    const emailForm = document.getElementById('emailForm');
+    emailForm.addEventListener('submit', function(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value;
+      fetch(CONFIG.formAction, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ email: email })
+      }).then(() => {
+        emailForm.innerHTML = '<p style="color:var(--accent-gold);font-size:0.95rem;">You\'re in! Check your inbox.</p>';
+      }).catch(() => {
+        emailForm.innerHTML = '<p style="color:var(--accent-2);font-size:0.95rem;">Something went wrong — try again.</p>';
+      });
+    });
+  } else {
+    emailSection.style.display = 'none';
+  }
+
+  // Socials
+  const socialIcons = {
+    tiktok: '🎵', instagram: '📷', youtube: '▶', twitter: '𝕏', pinterest: '📌', email: '✉'
+  };
+  const socialsList = document.getElementById('socialsList');
+  Object.entries(CONFIG.socials).forEach(([key, url]) => {
+    if (!url) return;
+    const a = document.createElement('a');
+    a.className = 'social-icon';
+    a.href = key === 'email' ? 'mailto:' + url : url;
+    a.target = key === 'email' ? '_self' : '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = socialIcons[key] || '•';
+    a.setAttribute('aria-label', key);
+    socialsList.appendChild(a);
+  });
+
+  // Footer
+  document.getElementById('footerText').innerHTML = CONFIG.footerText;
+
+  // ═══════════════════════════════════════════════════════
+  // WEBGL SILK / VELVET SHADER BACKGROUND
+  // ═══════════════════════════════════════════════════════
+  (function initShaderBackground() {
+    const canvas = document.getElementById('bg');
+    const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+
+    if (!gl) {
+      canvas.style.background = `radial-gradient(circle at 50% 30%, ${CONFIG.bgCard}, ${CONFIG.bgDark})`;
+      return;
+    }
+
+    function resize() {
+      canvas.width = window.innerWidth * Math.min(window.devicePixelRatio || 1, 2);
+      canvas.height = window.innerHeight * Math.min(window.devicePixelRatio || 1, 2);
+      canvas.style.width = window.innerWidth + 'px';
+      canvas.style.height = window.innerHeight + 'px';
+      gl.viewport(0, 0, canvas.width, canvas.height);
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const vertSrc = `
+      attribute vec2 a_pos;
+      void main() {
+        gl_Position = vec4(a_pos, 0.0, 1.0);
+      }
+    `;
+
+    function hexToVec3(hex) {
+      hex = hex.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16) / 255;
+      const g = parseInt(hex.substring(2, 4), 16) / 255;
+      const b = parseInt(hex.substring(4, 6), 16) / 255;
+      return [r, g, b];
+    }
+
+    const cBg = hexToVec3(CONFIG.bgDark);
+    const c1 = hexToVec3(CONFIG.accentPrimary);
+    const c2 = hexToVec3(CONFIG.accentSecondary);
+    const cGold = hexToVec3(CONFIG.accentGold);
+
+    const fragSrc = `
+      precision highp float;
+      uniform vec2 u_resolution;
+      uniform float u_time;
+      uniform vec3 u_bg;
+      uniform vec3 u_c1;
+      uniform vec3 u_c2;
+      uniform vec3 u_gold;
+      uniform float u_glow;
+
+      // simple hash / noise
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(41.7, 289.1))) * 43758.5453);
+      }
+
+      float noise(vec2 p) {
+        vec2 i = floor(p);
+        vec2 f = fract(p);
+        float a = hash(i);
+        float b = hash(i + vec2(1.0, 0.0));
+        float c = hash(i + vec2(0.0, 1.0));
+        float d = hash(i + vec2(1.0, 1.0));
+        vec2 u = f * f * (3.0 - 2.0 * f);
+        return mix(a, b, u.x) + (c - a) * u.y * (1.0 - u.x) + (d - b) * u.x * u.y;
+      }
+
+      float fbm(vec2 p) {
+        float v = 0.0;
+        float amp = 0.55;
+        for (int i = 0; i < 5; i++) {
+          v += amp * noise(p);
+          p *= 2.05;
+          amp *= 0.55;
+        }
+        return v;
+      }
+
+      void main() {
+        vec2 uv = gl_FragCoord.xy / u_resolution.xy;
+        vec2 p = uv * vec2(u_resolution.x / u_resolution.y, 1.0) * 2.2;
+
+        float t = u_time * 0.06;
+
+        // flowing silk distortion — layered domain-warped fbm
+        vec2 warp1 = vec2(fbm(p + t), fbm(p - t * 0.7 + 3.1));
+        vec2 warp2 = p + warp1 * 0.9;
+        float silk = fbm(warp2 * 1.4 + vec2(t * 0.5, -t * 0.3));
+        float silk2 = fbm(warp2 * 2.3 - vec2(t * 0.2, t * 0.4) + 8.0);
+
+        float mixVal = smoothstep(0.15, 0.85, silk);
+        float ripple = smoothstep(0.2, 0.9, silk2);
+
+        vec3 col = mix(u_bg, u_c1 * 0.55, mixVal * 0.6);
+        col = mix(col, u_c2 * 0.4, ripple * 0.35);
+        col = mix(col, u_gold * 0.5, pow(ripple * mixVal, 2.0) * 0.5);
+
+        // vignette
+        float dist = distance(uv, vec2(0.5));
+        float vig = smoothstep(0.9, 0.25, dist);
+        col *= mix(0.55, 1.15, vig);
+
+        // subtle sheen sweep
+        float sheen = smoothstep(0.48, 0.5, sin(uv.x * 3.0 + uv.y * 2.0 - t * 1.5) * 0.5 + 0.5);
+        col += u_gold * sheen * 0.05 * u_glow;
+
+        gl_FragColor = vec4(col, 1.0);
+      }
+    `;
+
+    function compile(type, src) {
+      const shader = gl.createShader(type);
+      gl.shaderSource(shader, src);
+      gl.compileShader(shader);
+      if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) {
+        console.warn('Shader compile error:', gl.getShaderInfoLog(shader));
+      }
+      return shader;
+    }
+
+    const program = gl.createProgram();
+    gl.attachShader(program, compile(gl.VERTEX_SHADER, vertSrc));
+    gl.attachShader(program, compile(gl.FRAGMENT_SHADER, fragSrc));
+    gl.linkProgram(program);
+    gl.useProgram(program);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+
+    const posLoc = gl.getAttribLocation(program, 'a_pos');
+    gl.enableVertexAttribArray(posLoc);
+    gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+    const u_resolution = gl.getUniformLocation(program, 'u_resolution');
+    const u_time = gl.getUniformLocation(program, 'u_time');
+    const u_bg = gl.getUniformLocation(program, 'u_bg');
+    const u_c1 = gl.getUniformLocation(program, 'u_c1');
+    const u_c2 = gl.getUniformLocation(program, 'u_c2');
+    const u_gold = gl.getUniformLocation(program, 'u_gold');
+    const u_glow = gl.getUniformLocation(program, 'u_glow');
+
+    gl.uniform3fv(u_bg, cBg);
+    gl.uniform3fv(u_c1, c1);
+    gl.uniform3fv(u_c2, c2);
+    gl.uniform3fv(u_gold, cGold);
+    gl.uniform1f(u_glow, CONFIG.glowIntensity || 0.8);
+
+    const start = performance.now();
+    function render() {
+      gl.uniform2f(u_resolution, canvas.width, canvas.height);
+      gl.uniform1f(u_time, (performance.now() - start) / 1000);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      requestAnimationFrame(render);
+    }
+    render();
+  })();
+
+  // ═══════════════════════════════════════════════════════
+  // FLOATING GOLDEN DUST PARTICLES + BOKEH (2D overlay canvas)
+  // ═══════════════════════════════════════════════════════
+  (function initParticles() {
+    const canvas = document.createElement('canvas');
+    canvas.style.position = 'fixed';
+    canvas.style.inset = '0';
+    canvas.style.width = '100%';
+    canvas.style.height = '100%';
+    canvas.style.zIndex = '0';
+    canvas.style.pointerEvents = 'none';
+    canvas.style.mixBlendMode = 'screen';
+    document.body.appendChild(canvas);
+
+    const ctx = canvas.getContext('2d');
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const goldColor = CONFIG.accentGold || '#E8C97A';
+
+    const PARTICLE_COUNT = 42;
+    const particles = Array.from({ length: PARTICLE_COUNT }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height + canvas.height * 0.2,
+      r: 0.8 + Math.random() * 2.2,
+      speed: 0.15 + Math.random() * 0.35,
+      swayAmp: 10 + Math.random() * 25,
+      swaySpeed: 0.3 + Math.random() * 0.6,
+      swayOffset: Math.random() * Math.PI * 2,
+      opacity: 0.25 + Math.random() * 0.55,
+    }));
+
+    const BOKEH_COUNT = 8;
+    const bokehs = Array.from({ length: BOKEH_COUNT }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: 30 + Math.random() * 70,
+      phase: Math.random() * Math.PI * 2,
+      speed: 0.15 + Math.random() * 0.25,
+    }));
+
+    let t = 0;
+    function draw() {
+      t += 0.016;
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // bokeh circles
+      bokehs.forEach(b => {
+        const alpha = (Math.sin(t * b.speed + b.phase) * 0.5 + 0.5) * 0.18;
+        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
+        grad.addColorStop(0, hexWithAlpha(goldColor, alpha));
+        grad.addColorStop(1, hexWithAlpha(goldColor, 0));
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // dust particles
+      particles.forEach(p => {
+        p.y -= p.speed;
+        if (p.y < -10) {
+          p.y = canvas.height + 10;
+          p.x = Math.random() * canvas.width;
+        }
+        const sway = Math.sin(t * p.swaySpeed + p.swayOffset) * p.swayAmp;
+        const x = p.x + sway;
+
+        ctx.beginPath();
+        ctx.fillStyle = hexWithAlpha(goldColor, p.opacity);
+        ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      requestAnimationFrame(draw);
+    }
+
+    function hexWithAlpha(hex, alpha) {
+      hex = hex.replace('#', '');
+      const r = parseInt(hex.substring(0, 2), 16);
+      const g = parseInt(hex.substring(2, 4), 16);
+      const b = parseInt(hex.substring(4, 6), 16);
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    draw();
+  })();
+</script>
